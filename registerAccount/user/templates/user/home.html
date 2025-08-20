@@ -1,0 +1,142 @@
+{% extends "user/base.html" %}
+
+{% block left-content %}
+
+
+
+<form  method="post" enctype="multipart/form-data" >
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        {% for error in form.non_field_errors  %}
+            <p class="alert alert-danger my-3"> {{error}}</p>
+        {% endfor %}
+    {% endif %}
+
+
+    <div class="mb-3">
+        {{form.first_name.label_tag}}
+        {{form.first_name}}
+        {{form.first_name.errors}}
+    </div>
+
+
+    <div class="mb-3">
+        {{ form.last_name.label_tag }}
+        {{ form.last_name }}
+        {{ form.last_name.errors }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.email.label_tag }}
+        {{ form.email }}
+        {{ form.email.errors }}
+    </div>
+
+
+    <div class="mb-3">
+        {{ form.password.label_tag }}
+        {{ form.password }}
+        {{ form.password.errors }}
+    </div>
+
+    
+    <div class="mb-3">
+        {{ form.confirm_password.label_tag }}
+        {{ form.confirm_password }}
+        {{ form.confirm_password.errors }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Gender</label><br>
+        {{ form.gender }}
+        {{ form.gender.errors }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.source_of_income.label_tag }}
+        {{ form.source_of_income }}
+        {{ form.source_of_income.errors }}
+    </div>
+
+    
+    <div class="mb-3">
+        <label class="form-label">Income</label>
+        {{ form.income }}
+        {{ form.income.errors }}
+        <span id="income_value" class="fw-bold ms-2">0</span>
+
+        
+    </div>
+
+      
+    <div class="mb-3">
+        {{ form.age.label_tag }}
+        {{ form.age }}
+        {{ form.age.errors }}
+    </div>
+
+    
+    <div class="mb-3">
+        {{ form.profile_picture.label_tag }}
+        {{ form.profile_picture }}
+        {{ form.profile_picture.errors }}
+    </div>
+
+    
+    <div class="mb-3">
+        <label class="form-label">Hobbies</label><br>
+        <div class="form-check">
+            {{ form.hobbies_music }} {{ form.hobbies_music.label_tag }}
+        </div>
+        <div class="form-check">
+            {{ form.hobbies_sports }} {{ form.hobbies_sports.label_tag }}
+        </div>
+        <div class="form-check">
+            {{ form.hobbies_travel }} {{ form.hobbies_travel.label_tag }}
+        </div>
+        <div class="form-check">
+            {{ form.hobbies_movies }} {{ form.hobbies_movies.label_tag }}
+        </div>
+        {{ form.hobbies_music.errors }}
+        {{ form.hobbies_sports.errors }}
+        {{ form.hobbies_travel.errors }}
+        {{ form.hobbies_movies.errors }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.bio.label_tag }}
+        {{ form.bio }}
+        {{ form.bio.errors }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+
+    
+
+</form>
+
+
+
+<script>
+    
+    const slider = document.getElementById("id_income");
+    const display = document.getElementById("income_value");
+
+    
+    display.textContent = slider.value;
+
+    
+    slider.addEventListener("input", function() {
+        display.textContent = this.value;
+    });
+</script>
+
+{% endblock left-content %}
+
+
+{% block right-content %}
+
+<h4 class="text-center mb-3">
+  <u>List of content</u>
+</h4>
+{% endblock right-content %}
